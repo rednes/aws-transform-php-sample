@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  web:
+    image: shinsenter/fuelphp:php7-tidy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./fuelphp:/var/www/html
