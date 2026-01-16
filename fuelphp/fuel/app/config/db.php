@@ -1,25 +1,21 @@
 <?php
-/**
- * Fuel is a fast, lightweight, community driven PHP 5.4+ framework.
- *
- * @package    Fuel
- * @version    1.8.2
- * @author     Fuel Development Team
- * @license    MIT License
- * @copyright  2010 - 2019 Fuel Development Team
- * @link       https://fuelphp.com
- */
-
-/**
- * -----------------------------------------------------------------------------
- *  Global database settings
- * -----------------------------------------------------------------------------
- *
- *  Set database configurations here to override environment specific
- *  configurations
- *
- */
 
 return array(
-
+    'default' => array(
+        'type' => 'pdo',
+        'connection' => array(
+            'dsn' => 'mysql:host=' . (getenv('DB_HOST') ?: 'db') . ';dbname=' . (getenv('DB_NAME') ?: 'fuelphp'),
+            'username' => getenv('DB_USER') ?: 'root',
+            'password' => getenv('DB_PASS') ?: '',
+            'persistent' => false,
+            'compress' => false,
+        ),
+        'attrs' => array(),
+        'identifier' => '`',
+        'table_prefix' => '',
+        'charset' => 'utf8',
+        'enable_cache' => false,
+        'profiling' => false,
+        'readonly' => false,
+    ),
 );

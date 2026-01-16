@@ -2,8 +2,29 @@ version: '3.8'
 
 services:
   web:
-    image: shinsenter/fuelphp:php7-tidy
+    image: shinsenter/fuelphp:php7.4-tidy
     ports:
       - "8080:80"
+    depends_on:
+      - db
     volumes:
       - ./fuelphp:/var/www/html
+    environment:
+      - DB_HOST=db
+      - DB_NAME=fuelphp
+      - DB_USER=root
+      - DB_PASS=root
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fuelphp
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+volumes:
+  db_data:

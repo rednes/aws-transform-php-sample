@@ -21,10 +21,15 @@
 
 return array(
 	'default' => array(
+		'type'       => 'pdo',
 		'connection' => array(
-			'dsn'      => 'mysql:host=localhost;dbname=fuel_dev',
-			'username' => 'root',
-			'password' => 'root',
+			'dsn'        => 'mysql:host=db;port=3306;dbname=fuelphp',
+			'username'   => 'root',
+			'password'   => 'root',
+			'persistent' => false,
 		),
+		'identifier'   => '`',
+		'table_prefix' => '',
+		'charset'      => 'utf8mb4',
 	),
 );
