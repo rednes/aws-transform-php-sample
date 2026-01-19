@@ -1,59 +1,204 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Wiki Application - Laravel 12
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+FuelPHP 1.8からLaravel 12に移行したWikiアプリケーションです。
 
-## About Laravel
+## 特徴
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Laravel 12フレームワーク
+- PHP 8.5対応
+- MySQL 8.0データベース
+- Docker環境での実行
+- 日本語対応
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 必要要件
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Docker
+- Docker Compose
 
-## Learning Laravel
+## インストール・起動方法
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. Dockerコンテナの起動
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+docker compose up -d --build
+```
 
-## Laravel Sponsors
+初回起動時は以下の処理が自動的に実行されます：
+- PHP拡張機能のインストール
+- Composerの依存関係インストール
+- データベースマイグレーションの実行
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. アプリケーションへのアクセス
 
-### Premium Partners
+ブラウザで以下のURLにアクセスしてください：
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```
+http://localhost:8080
+```
 
-## Contributing
+## 利用可能なコマンド
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### コンテナの起動
+```bash
+docker compose up -d
+```
 
-## Code of Conduct
+### コンテナの停止
+```bash
+docker compose down
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### ログの確認
+```bash
+docker compose logs -f
+```
 
-## Security Vulnerabilities
+### アプリケーションコンテナに入る
+```bash
+docker compose exec app bash
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### データベースコンテナに入る
+```bash
+docker compose exec db mysql -uroot -proot fuelphp
+```
 
-## License
+### マイグレーションの実行
+```bash
+docker compose exec app php artisan migrate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### テストの実行
+```bash
+docker compose exec app php artisan test
+```
+
+## 構成
+
+### サービス
+
+- **app**: Laravel PHPアプリケーション (PHP 8.5-FPM)
+- **web**: Nginx Webサーバー (ポート 8080)
+- **db**: MySQL 8.0 データベース (ポート 3306)
+
+### ディレクトリ構造
+
+```
+laravel-wiki/
+├── app/                    # アプリケーションコード
+│   ├── Http/
+│   │   └── Controllers/    # コントローラー
+│   └── Models/            # Eloquentモデル
+├── database/
+│   └── migrations/        # データベースマイグレーション
+├── resources/
+│   └── views/            # Bladeテンプレート
+├── routes/
+│   └── web.php           # ルート定義
+├── public/               # 公開ディレクトリ
+├── docker/
+│   └── nginx/           # Nginx設定
+├── docker-compose.yml   # Docker構成
+├── Dockerfile          # PHPコンテナイメージ
+└── .env               # 環境設定
+```
+
+## 開発
+
+### ローカル開発環境
+
+Dockerを使わずにローカルで開発する場合：
+
+```bash
+# 依存関係のインストール
+composer install
+
+# 環境設定ファイルのコピー
+cp .env.example .env
+
+# アプリケーションキーの生成
+php artisan key:generate
+
+# データベース設定を.envファイルで編集
+
+# マイグレーションの実行
+php artisan migrate
+
+# 開発サーバーの起動
+php artisan serve
+```
+
+### テスト
+
+```bash
+# すべてのテストを実行
+php artisan test
+
+# 特定のテストを実行
+php artisan test --filter WikiTest
+```
+
+## データベース
+
+### 初期スキーマ
+
+データベーススキーマは初回起動時に`schema.sql`から自動的にロードされます。
+
+### マイグレーション
+
+マイグレーションファイル：
+- `database/migrations/2026_01_19_111122_create_pages_table.php`
+
+テーブル構造：
+- `id`: 主キー
+- `title`: ページタイトル (VARCHAR 255)
+- `content`: ページ本文 (TEXT)
+- `created_at`: 作成日時 (INT, Unix timestamp)
+- `updated_at`: 更新日時 (INT, Unix timestamp)
+
+## トラブルシューティング
+
+### ポート競合
+
+ポート8080または3306が既に使用されている場合、`docker-compose.yml`でポート番号を変更してください：
+
+```yaml
+services:
+  web:
+    ports:
+      - "8081:80"  # 8080から8081に変更
+  db:
+    ports:
+      - "3307:3306"  # 3306から3307に変更
+```
+
+### パーミッションエラー
+
+```bash
+docker compose exec app chmod -R 775 storage bootstrap/cache
+docker compose exec app chown -R www-data:www-data storage bootstrap/cache
+```
+
+### データベース接続エラー
+
+データベースの準備が完了するまで待機してください（約10-15秒）：
+
+```bash
+docker compose logs db
+```
+
+### コンテナの再ビルド
+
+```bash
+docker compose down
+docker compose build --no-cache
+docker compose up -d
+```
+
+## ライセンス
+
+MIT License
+
+## 移行元
+
+このアプリケーションはFuelPHP 1.8から移行されました。
