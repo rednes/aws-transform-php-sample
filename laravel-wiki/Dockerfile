@@ -13,10 +13,7 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     zip \
     unzip \
-    netcat-openbsd
-
-# Clear cache
-RUN apt-get clean && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/*
 
 # Install PHP extensions
 RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip
@@ -32,14 +29,6 @@ RUN chown -R www-data:www-data /var/www/html \
     && chmod -R 755 /var/www/html/storage \
     && chmod -R 755 /var/www/html/bootstrap/cache
 
-# Install dependencies (will be done with mounted volume)
-# RUN composer install --no-interaction --no-dev --optimize-autoloader
+CMD sh -c "[ -f vendor/autoload.php ] || composer install --no-interaction --optimize-autoloader; exec php-fpm"
 
-# Run migrations on startup
-CMD bash -c "composer install --no-interaction --optimize-autoloader && \
-    until nc -z db 3306; do echo 'Waiting for MySQL...'; sleep 2; done && \
-    php artisan migrate --force && \
-    php-fpm"
-
-# Expose port 9000
 EXPOSE 9000
