@@ -1,38 +1,73 @@
-# FuelPHP
+# Wiki アプリ (FuelPHP + MySQL)
 
-* Version: 1.8.2
-* [Website](https://fuelphp.com/)
-* [Release Documentation](https://fuelphp.com/docs)
-* [Release API browser](https://fuelphp.com/api)
-* [Development branch Documentation](https://fuelphp.com/dev-docs)
-* [Development branch API browser](https://fuelphp.com/dev-api)
-* [Support Forum](https://forums.fuelphp.com) for comments, discussion and community support
+FuelPHPで構築したシンプルなWikiアプリケーションです。
 
-## Description
+## セットアップ
 
-FuelPHP is a fast, lightweight PHP 5.4+ framework. In an age where frameworks are a dime a dozen, we believe that FuelPHP will stand out in the crowd. It will do this by combining all the things you love about the great frameworks out there, while getting rid of the bad.
+1. コンテナを起動:
+```bash
+docker-compose up -d
+```
 
-FuelPHP is fully PHP 7.3 compatible.
+2. ブラウザでアクセス:
+```
+http://localhost:8080
+```
 
-## More information
+## 機能
 
-For more detailed information, see the [development wiki](https://github.com/fuelphp/fuelphp/wiki).
+- ページ一覧表示
+- ページ詳細表示
+- ページ新規作成
+- ページ編集
+- ページ削除
 
-## Development Team
+## 技術構成
 
-* Harro Verton - Project Manager, Developer ([http://wanwizard.eu/](http://wanwizard.eu/))
-* Emlyn West - Core Developer, ORM
+- PHP 7.4
+- FuelPHP 1.8
+- MySQL 8.0
+- Bootstrap 3
 
-### Want to join?
+## アーキテクチャ
 
-The FuelPHP development team is always looking for new team members, who are willing to help lift the framework to the next level, and have the commitment to not only produce awesome code, but also great documentation, and support to our users.
+Presenterパターンを採用し、表示ロジックとテンプレートを分離しています。
 
-You can not apply for membership. Start by sending in pull-requests, work on outstanding feature requests or bugs, and become active in the #fuelphp IRC channel. If your skills are up to scratch, we will notice you, and will ask you to become a team member.
+```
+Controller → Presenter → View
+```
 
-### Alumni
+### ディレクトリ構成
 
-* Márk Sági-Kazár - Developer
-* Frank de Jonge - Developer ([http://frenky.net/](http://frenky.net/))
-* Jelmer Schreuder - Developer ([http://jelmerschreuder.nl/](http://jelmerschreuder.nl/))
-* Phil Sturgeon - Developer ([http://philsturgeon.co.uk](http://philsturgeon.co.uk))
-* Dan Horrigan - Founder, Developer ([http://dhorrigan.com](http://dhorrigan.com))
+```
+fuelphp/fuel/app/
+├── classes/
+│   ├── controller/
+│   │   └── wiki.php          # コントローラー
+│   ├── model/
+│   │   └── page.php          # モデル (ORM)
+│   └── presenter/
+│       └── wiki/
+│           ├── index.php     # 一覧Presenter
+│           ├── view.php      # 詳細Presenter
+│           ├── create.php    # 作成Presenter
+│           └── edit.php      # 編集Presenter
+└── views/
+    └── wiki/
+        ├── index.php         # 一覧テンプレート
+        ├── view.php          # 詳細テンプレート
+        ├── create.php        # 作成テンプレート
+        └── edit.php          # 編集テンプレート
+```
+
+## データベース
+
+### pagesテーブル
+
+| カラム | 型 | 説明 |
+|--------|-----|------|
+| id | INT | 主キー |
+| title | VARCHAR(255) | ページタイトル |
+| content | TEXT | ページ本文 |
+| created_at | INT | 作成日時 |
+| updated_at | INT | 更新日時 |
